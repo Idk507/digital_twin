@@ -1,0 +1,803 @@
+@prefix aq: <http://example.org/aqi#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/aqi> a owl:Ontology ;
+    rdfs:label "Air Quality Digital Twin Ontology" .
+
+aq:City_Bengaluru a aq:City ;
+    rdfs:label "Bengaluru" ;
+    aq:cityName "Bengaluru" ;
+    aq:country "India" ;
+    aq:hasReading aq:Reading_Bengaluru_2026_11_30T20_30,
+        aq:Reading_Bengaluru_2026_11_30T21_30 ;
+    aq:latitude 12.97 ;
+    aq:longitude 77.59 .
+
+aq:City_Chennai a aq:City ;
+    rdfs:label "Chennai" ;
+    aq:cityName "Chennai" ;
+    aq:country "India" ;
+    aq:hasReading aq:Reading_Chennai_2026_11_30T20_30,
+        aq:Reading_Chennai_2026_11_30T21_30 ;
+    aq:latitude 13.08 ;
+    aq:longitude 80.27 .
+
+aq:City_Delhi a aq:City ;
+    rdfs:label "Delhi" ;
+    aq:cityName "Delhi" ;
+    aq:country "India" ;
+    aq:hasReading aq:Reading_Delhi_2026_11_30T20_30,
+        aq:Reading_Delhi_2026_11_30T21_30 ;
+    aq:latitude 28.61 ;
+    aq:longitude 77.21 .
+
+aq:City_Hyderabad a aq:City ;
+    rdfs:label "Hyderabad" ;
+    aq:cityName "Hyderabad" ;
+    aq:country "India" ;
+    aq:hasReading aq:Reading_Hyderabad_2026_11_30T20_30,
+        aq:Reading_Hyderabad_2026_11_30T21_30 ;
+    aq:latitude 17.38 ;
+    aq:longitude 78.49 .
+
+aq:City_Jaipur a aq:City ;
+    rdfs:label "Jaipur" ;
+    aq:cityName "Jaipur" ;
+    aq:country "India" ;
+    aq:hasReading aq:Reading_Jaipur_2026_11_30T21_30 ;
+    aq:latitude 26.91962 ;
+    aq:longitude 75.78781 ;
+    aq:state "Rajasthan" .
+
+aq:City_Kolkata a aq:City ;
+    rdfs:label "Kolkata" ;
+    aq:cityName "Kolkata" ;
+    aq:country "India" ;
+    aq:hasReading aq:Reading_Kolkata_2026_11_30T20_30,
+        aq:Reading_Kolkata_2026_11_30T21_30 ;
+    aq:latitude 22.57 ;
+    aq:longitude 88.36 .
+
+aq:City_Lucknow a aq:City ;
+    rdfs:label "Lucknow" ;
+    aq:cityName "Lucknow" ;
+    aq:country "India" ;
+    aq:hasReading aq:Reading_Lucknow_2026_11_30T21_30 ;
+    aq:latitude 26.83928 ;
+    aq:longitude 80.92313 ;
+    aq:state "Uttar Pradesh" .
+
+aq:City_Mumbai a aq:City ;
+    rdfs:label "Mumbai" ;
+    aq:cityName "Mumbai" ;
+    aq:country "India" ;
+    aq:hasReading aq:Reading_Mumbai_2026_11_30T20_30,
+        aq:Reading_Mumbai_2026_11_30T21_30 ;
+    aq:latitude 19.08 ;
+    aq:longitude 72.88 .
+
+aq:City_Pune a aq:City ;
+    rdfs:label "Pune" ;
+    aq:cityName "Pune" ;
+    aq:country "India" ;
+    aq:hasReading aq:Reading_Pune_2026_11_30T21_30 ;
+    aq:latitude 18.51957 ;
+    aq:longitude 73.85535 ;
+    aq:state "Maharashtra" .
+
+aq:Good a aq:AQICategory ;
+    rdfs:label "Good" ;
+    aq:guidance "Air quality is satisfactory. No precautions needed." ;
+    aq:maxAqi 50 ;
+    aq:minAqi 0 ;
+    aq:severity 1 .
+
+aq:Hazardous a aq:AQICategory ;
+    rdfs:label "Hazardous" ;
+    aq:guidance "Health emergency conditions. Everyone should avoid outdoor activity." ;
+    aq:maxAqi 500 ;
+    aq:minAqi 301 ;
+    aq:severity 6 .
+
+aq:addressesAlert a owl:ObjectProperty ;
+    rdfs:domain aq:Advisory ;
+    rdfs:range aq:Alert .
+
+aq:advisoryText a owl:DatatypeProperty ;
+    rdfs:domain aq:Advisory ;
+    rdfs:range xsd:string .
+
+aq:alertType a owl:DatatypeProperty ;
+    rdfs:domain aq:Alert ;
+    rdfs:range xsd:string .
+
+aq:aqiValue a owl:DatatypeProperty ;
+    rdfs:domain aq:Reading ;
+    rdfs:range xsd:integer .
+
+aq:basedOnReading a owl:ObjectProperty ;
+    rdfs:domain aq:Alert ;
+    rdfs:range aq:Reading .
+
+aq:cityName a owl:DatatypeProperty ;
+    rdfs:domain aq:City ;
+    rdfs:range xsd:string .
+
+aq:concentration a owl:DatatypeProperty ;
+    rdfs:domain aq:Measurement ;
+    rdfs:range xsd:decimal .
+
+aq:concernsCity a owl:ObjectProperty ;
+    rdfs:domain aq:Alert ;
+    rdfs:range aq:City .
+
+aq:country a owl:DatatypeProperty ;
+    rdfs:domain aq:City ;
+    rdfs:range xsd:string .
+
+aq:dominantPollutant a owl:ObjectProperty ;
+    rdfs:domain aq:Reading ;
+    rdfs:range aq:Pollutant .
+
+aq:guidance a owl:DatatypeProperty ;
+    rdfs:domain aq:AQICategory ;
+    rdfs:range xsd:string .
+
+aq:hasCategory a owl:ObjectProperty ;
+    rdfs:domain aq:Reading ;
+    rdfs:range aq:AQICategory .
+
+aq:hasMeasurement a owl:ObjectProperty ;
+    rdfs:domain aq:Reading ;
+    rdfs:range aq:Measurement .
+
+aq:hasReading a owl:ObjectProperty ;
+    rdfs:domain aq:City ;
+    rdfs:range aq:Reading .
+
+aq:latitude a owl:DatatypeProperty ;
+    rdfs:domain aq:City ;
+    rdfs:range xsd:decimal .
+
+aq:longitude a owl:DatatypeProperty ;
+    rdfs:domain aq:City ;
+    rdfs:range xsd:decimal .
+
+aq:maxAqi a owl:DatatypeProperty ;
+    rdfs:domain aq:AQICategory ;
+    rdfs:range xsd:integer .
+
+aq:message a owl:DatatypeProperty ;
+    rdfs:domain aq:Alert ;
+    rdfs:range xsd:string .
+
+aq:minAqi a owl:DatatypeProperty ;
+    rdfs:domain aq:AQICategory ;
+    rdfs:range xsd:integer .
+
+aq:observedAt a owl:DatatypeProperty ;
+    rdfs:domain aq:Reading ;
+    rdfs:range xsd:string .
+
+aq:ofPollutant a owl:ObjectProperty ;
+    rdfs:domain aq:Measurement ;
+    rdfs:range aq:Pollutant .
+
+aq:severity a owl:DatatypeProperty ;
+    rdfs:domain aq:AQICategory ;
+    rdfs:range xsd:integer .
+
+aq:state a owl:DatatypeProperty ;
+    rdfs:domain aq:City ;
+    rdfs:range xsd:string .
+
+aq:unit a owl:DatatypeProperty ;
+    rdfs:domain aq:Pollutant ;
+    rdfs:range xsd:string .
+
+aq:Measurement_Bengaluru_2026_11_30T20_30_CO a aq:Measurement ;
+    aq:concentration 661.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Bengaluru_2026_11_30T20_30_NO2 a aq:Measurement ;
+    aq:concentration 38.2 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Bengaluru_2026_11_30T20_30_O3 a aq:Measurement ;
+    aq:concentration 53.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Bengaluru_2026_11_30T20_30_PM10 a aq:Measurement ;
+    aq:concentration 38.8 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Bengaluru_2026_11_30T20_30_PM2_5 a aq:Measurement ;
+    aq:concentration 36.4 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Bengaluru_2026_11_30T20_30_SO2 a aq:Measurement ;
+    aq:concentration 12.0 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Bengaluru_2026_11_30T21_30_CO a aq:Measurement ;
+    aq:concentration 653.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Bengaluru_2026_11_30T21_30_NO2 a aq:Measurement ;
+    aq:concentration 34.4 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Bengaluru_2026_11_30T21_30_O3 a aq:Measurement ;
+    aq:concentration 55.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Bengaluru_2026_11_30T21_30_PM10 a aq:Measurement ;
+    aq:concentration 38.0 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Bengaluru_2026_11_30T21_30_PM2_5 a aq:Measurement ;
+    aq:concentration 35.7 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Bengaluru_2026_11_30T21_30_SO2 a aq:Measurement ;
+    aq:concentration 11.9 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Chennai_2026_11_30T20_30_CO a aq:Measurement ;
+    aq:concentration 314.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Chennai_2026_11_30T20_30_NO2 a aq:Measurement ;
+    aq:concentration 5.3 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Chennai_2026_11_30T20_30_O3 a aq:Measurement ;
+    aq:concentration 90.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Chennai_2026_11_30T20_30_PM10 a aq:Measurement ;
+    aq:concentration 20.7 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Chennai_2026_11_30T20_30_PM2_5 a aq:Measurement ;
+    aq:concentration 16.5 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Chennai_2026_11_30T20_30_SO2 a aq:Measurement ;
+    aq:concentration 3.6 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Chennai_2026_11_30T21_30_CO a aq:Measurement ;
+    aq:concentration 325.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Chennai_2026_11_30T21_30_NO2 a aq:Measurement ;
+    aq:concentration 5.1 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Chennai_2026_11_30T21_30_O3 a aq:Measurement ;
+    aq:concentration 87.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Chennai_2026_11_30T21_30_PM10 a aq:Measurement ;
+    aq:concentration 18.3 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Chennai_2026_11_30T21_30_PM2_5 a aq:Measurement ;
+    aq:concentration 14.4 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Chennai_2026_11_30T21_30_SO2 a aq:Measurement ;
+    aq:concentration 3.4 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Delhi_2026_11_30T20_30_CO a aq:Measurement ;
+    aq:concentration 4823.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Delhi_2026_11_30T20_30_NO2 a aq:Measurement ;
+    aq:concentration 117.1 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Delhi_2026_11_30T20_30_O3 a aq:Measurement ;
+    aq:concentration 21.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Delhi_2026_11_30T20_30_PM10 a aq:Measurement ;
+    aq:concentration 195.1 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Delhi_2026_11_30T20_30_PM2_5 a aq:Measurement ;
+    aq:concentration 194.2 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Delhi_2026_11_30T20_30_SO2 a aq:Measurement ;
+    aq:concentration 104.9 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Delhi_2026_11_30T21_30_CO a aq:Measurement ;
+    aq:concentration 4548.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Delhi_2026_11_30T21_30_NO2 a aq:Measurement ;
+    aq:concentration 116.4 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Delhi_2026_11_30T21_30_O3 a aq:Measurement ;
+    aq:concentration 13.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Delhi_2026_11_30T21_30_PM10 a aq:Measurement ;
+    aq:concentration 212.8 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Delhi_2026_11_30T21_30_PM2_5 a aq:Measurement ;
+    aq:concentration 211.9 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Delhi_2026_11_30T21_30_SO2 a aq:Measurement ;
+    aq:concentration 105.1 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Hyderabad_2026_11_30T20_30_CO a aq:Measurement ;
+    aq:concentration 720.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Hyderabad_2026_11_30T20_30_NO2 a aq:Measurement ;
+    aq:concentration 34.0 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Hyderabad_2026_11_30T20_30_O3 a aq:Measurement ;
+    aq:concentration 57.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Hyderabad_2026_11_30T20_30_PM10 a aq:Measurement ;
+    aq:concentration 41.9 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Hyderabad_2026_11_30T20_30_PM2_5 a aq:Measurement ;
+    aq:concentration 41.2 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Hyderabad_2026_11_30T20_30_SO2 a aq:Measurement ;
+    aq:concentration 18.1 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Hyderabad_2026_11_30T21_30_CO a aq:Measurement ;
+    aq:concentration 728.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Hyderabad_2026_11_30T21_30_NO2 a aq:Measurement ;
+    aq:concentration 33.8 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Hyderabad_2026_11_30T21_30_O3 a aq:Measurement ;
+    aq:concentration 54.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Hyderabad_2026_11_30T21_30_PM10 a aq:Measurement ;
+    aq:concentration 43.7 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Hyderabad_2026_11_30T21_30_PM2_5 a aq:Measurement ;
+    aq:concentration 43.0 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Hyderabad_2026_11_30T21_30_SO2 a aq:Measurement ;
+    aq:concentration 18.6 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Jaipur_2026_11_30T21_30_CO a aq:Measurement ;
+    aq:concentration 568.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Jaipur_2026_11_30T21_30_NO2 a aq:Measurement ;
+    aq:concentration 33.9 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Jaipur_2026_11_30T21_30_O3 a aq:Measurement ;
+    aq:concentration 62.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Jaipur_2026_11_30T21_30_PM10 a aq:Measurement ;
+    aq:concentration 92.7 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Jaipur_2026_11_30T21_30_PM2_5 a aq:Measurement ;
+    aq:concentration 90.3 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Jaipur_2026_11_30T21_30_SO2 a aq:Measurement ;
+    aq:concentration 21.0 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Kolkata_2026_11_30T20_30_CO a aq:Measurement ;
+    aq:concentration 1022.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Kolkata_2026_11_30T20_30_NO2 a aq:Measurement ;
+    aq:concentration 65.7 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Kolkata_2026_11_30T20_30_O3 a aq:Measurement ;
+    aq:concentration 37.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Kolkata_2026_11_30T20_30_PM10 a aq:Measurement ;
+    aq:concentration 97.8 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Kolkata_2026_11_30T20_30_PM2_5 a aq:Measurement ;
+    aq:concentration 94.3 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Kolkata_2026_11_30T20_30_SO2 a aq:Measurement ;
+    aq:concentration 42.9 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Kolkata_2026_11_30T21_30_CO a aq:Measurement ;
+    aq:concentration 920.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Kolkata_2026_11_30T21_30_NO2 a aq:Measurement ;
+    aq:concentration 63.7 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Kolkata_2026_11_30T21_30_O3 a aq:Measurement ;
+    aq:concentration 33.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Kolkata_2026_11_30T21_30_PM10 a aq:Measurement ;
+    aq:concentration 104.3 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Kolkata_2026_11_30T21_30_PM2_5 a aq:Measurement ;
+    aq:concentration 100.4 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Kolkata_2026_11_30T21_30_SO2 a aq:Measurement ;
+    aq:concentration 41.4 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Lucknow_2026_11_30T21_30_CO a aq:Measurement ;
+    aq:concentration 1190.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Lucknow_2026_11_30T21_30_NO2 a aq:Measurement ;
+    aq:concentration 56.3 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Lucknow_2026_11_30T21_30_O3 a aq:Measurement ;
+    aq:concentration 40.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Lucknow_2026_11_30T21_30_PM10 a aq:Measurement ;
+    aq:concentration 195.6 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Lucknow_2026_11_30T21_30_PM2_5 a aq:Measurement ;
+    aq:concentration 191.4 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Lucknow_2026_11_30T21_30_SO2 a aq:Measurement ;
+    aq:concentration 40.9 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Mumbai_2026_11_30T20_30_CO a aq:Measurement ;
+    aq:concentration 627.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Mumbai_2026_11_30T20_30_NO2 a aq:Measurement ;
+    aq:concentration 31.4 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Mumbai_2026_11_30T20_30_O3 a aq:Measurement ;
+    aq:concentration 184.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Mumbai_2026_11_30T20_30_PM10 a aq:Measurement ;
+    aq:concentration 94.1 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Mumbai_2026_11_30T20_30_PM2_5 a aq:Measurement ;
+    aq:concentration 91.3 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Mumbai_2026_11_30T20_30_SO2 a aq:Measurement ;
+    aq:concentration 35.5 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Mumbai_2026_11_30T21_30_CO a aq:Measurement ;
+    aq:concentration 689.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Mumbai_2026_11_30T21_30_NO2 a aq:Measurement ;
+    aq:concentration 21.1 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Mumbai_2026_11_30T21_30_O3 a aq:Measurement ;
+    aq:concentration 165.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Mumbai_2026_11_30T21_30_PM10 a aq:Measurement ;
+    aq:concentration 84.8 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Mumbai_2026_11_30T21_30_PM2_5 a aq:Measurement ;
+    aq:concentration 81.3 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Mumbai_2026_11_30T21_30_SO2 a aq:Measurement ;
+    aq:concentration 29.5 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Measurement_Pune_2026_11_30T21_30_CO a aq:Measurement ;
+    aq:concentration 516.0 ;
+    aq:ofPollutant aq:CO .
+
+aq:Measurement_Pune_2026_11_30T21_30_NO2 a aq:Measurement ;
+    aq:concentration 28.4 ;
+    aq:ofPollutant aq:NO2 .
+
+aq:Measurement_Pune_2026_11_30T21_30_O3 a aq:Measurement ;
+    aq:concentration 69.0 ;
+    aq:ofPollutant aq:O3 .
+
+aq:Measurement_Pune_2026_11_30T21_30_PM10 a aq:Measurement ;
+    aq:concentration 64.5 ;
+    aq:ofPollutant aq:PM10 .
+
+aq:Measurement_Pune_2026_11_30T21_30_PM2_5 a aq:Measurement ;
+    aq:concentration 63.1 ;
+    aq:ofPollutant aq:PM2_5 .
+
+aq:Measurement_Pune_2026_11_30T21_30_SO2 a aq:Measurement ;
+    aq:concentration 15.9 ;
+    aq:ofPollutant aq:SO2 .
+
+aq:Reading_Bengaluru_2026_11_30T20_30 a aq:Reading ;
+    aq:aqiValue 94 ;
+    aq:hasCategory aq:Moderate ;
+    aq:hasMeasurement aq:Measurement_Bengaluru_2026_11_30T20_30_CO,
+        aq:Measurement_Bengaluru_2026_11_30T20_30_NO2,
+        aq:Measurement_Bengaluru_2026_11_30T20_30_O3,
+        aq:Measurement_Bengaluru_2026_11_30T20_30_PM10,
+        aq:Measurement_Bengaluru_2026_11_30T20_30_PM2_5,
+        aq:Measurement_Bengaluru_2026_11_30T20_30_SO2 ;
+    aq:observedAt "2026-11-30T20:30" .
+
+aq:Reading_Bengaluru_2026_11_30T21_30 a aq:Reading ;
+    aq:aqiValue 94 ;
+    aq:hasCategory aq:Moderate ;
+    aq:hasMeasurement aq:Measurement_Bengaluru_2026_11_30T21_30_CO,
+        aq:Measurement_Bengaluru_2026_11_30T21_30_NO2,
+        aq:Measurement_Bengaluru_2026_11_30T21_30_O3,
+        aq:Measurement_Bengaluru_2026_11_30T21_30_PM10,
+        aq:Measurement_Bengaluru_2026_11_30T21_30_PM2_5,
+        aq:Measurement_Bengaluru_2026_11_30T21_30_SO2 ;
+    aq:observedAt "2026-11-30T21:30" .
+
+aq:Reading_Chennai_2026_11_30T20_30 a aq:Reading ;
+    aq:aqiValue 87 ;
+    aq:hasCategory aq:Moderate ;
+    aq:hasMeasurement aq:Measurement_Chennai_2026_11_30T20_30_CO,
+        aq:Measurement_Chennai_2026_11_30T20_30_NO2,
+        aq:Measurement_Chennai_2026_11_30T20_30_O3,
+        aq:Measurement_Chennai_2026_11_30T20_30_PM10,
+        aq:Measurement_Chennai_2026_11_30T20_30_PM2_5,
+        aq:Measurement_Chennai_2026_11_30T20_30_SO2 ;
+    aq:observedAt "2026-11-30T20:30" .
+
+aq:Reading_Chennai_2026_11_30T21_30 a aq:Reading ;
+    aq:aqiValue 86 ;
+    aq:hasCategory aq:Moderate ;
+    aq:hasMeasurement aq:Measurement_Chennai_2026_11_30T21_30_CO,
+        aq:Measurement_Chennai_2026_11_30T21_30_NO2,
+        aq:Measurement_Chennai_2026_11_30T21_30_O3,
+        aq:Measurement_Chennai_2026_11_30T21_30_PM10,
+        aq:Measurement_Chennai_2026_11_30T21_30_PM2_5,
+        aq:Measurement_Chennai_2026_11_30T21_30_SO2 ;
+    aq:observedAt "2026-11-30T21:30" .
+
+aq:Reading_Delhi_2026_11_30T20_30 a aq:Reading ;
+    aq:aqiValue 228 ;
+    aq:hasCategory aq:VeryUnhealthy ;
+    aq:hasMeasurement aq:Measurement_Delhi_2026_11_30T20_30_CO,
+        aq:Measurement_Delhi_2026_11_30T20_30_NO2,
+        aq:Measurement_Delhi_2026_11_30T20_30_O3,
+        aq:Measurement_Delhi_2026_11_30T20_30_PM10,
+        aq:Measurement_Delhi_2026_11_30T20_30_PM2_5,
+        aq:Measurement_Delhi_2026_11_30T20_30_SO2 ;
+    aq:observedAt "2026-11-30T20:30" .
+
+aq:Reading_Delhi_2026_11_30T21_30 a aq:Reading ;
+    aq:aqiValue 227 ;
+    aq:hasCategory aq:VeryUnhealthy ;
+    aq:hasMeasurement aq:Measurement_Delhi_2026_11_30T21_30_CO,
+        aq:Measurement_Delhi_2026_11_30T21_30_NO2,
+        aq:Measurement_Delhi_2026_11_30T21_30_O3,
+        aq:Measurement_Delhi_2026_11_30T21_30_PM10,
+        aq:Measurement_Delhi_2026_11_30T21_30_PM2_5,
+        aq:Measurement_Delhi_2026_11_30T21_30_SO2 ;
+    aq:observedAt "2026-11-30T21:30" .
+
+aq:Reading_Hyderabad_2026_11_30T20_30 a aq:Reading ;
+    aq:aqiValue 114 ;
+    aq:hasCategory aq:UnhealthySensitive ;
+    aq:hasMeasurement aq:Measurement_Hyderabad_2026_11_30T20_30_CO,
+        aq:Measurement_Hyderabad_2026_11_30T20_30_NO2,
+        aq:Measurement_Hyderabad_2026_11_30T20_30_O3,
+        aq:Measurement_Hyderabad_2026_11_30T20_30_PM10,
+        aq:Measurement_Hyderabad_2026_11_30T20_30_PM2_5,
+        aq:Measurement_Hyderabad_2026_11_30T20_30_SO2 ;
+    aq:observedAt "2026-11-30T20:30" .
+
+aq:Reading_Hyderabad_2026_11_30T21_30 a aq:Reading ;
+    aq:aqiValue 114 ;
+    aq:hasCategory aq:UnhealthySensitive ;
+    aq:hasMeasurement aq:Measurement_Hyderabad_2026_11_30T21_30_CO,
+        aq:Measurement_Hyderabad_2026_11_30T21_30_NO2,
+        aq:Measurement_Hyderabad_2026_11_30T21_30_O3,
+        aq:Measurement_Hyderabad_2026_11_30T21_30_PM10,
+        aq:Measurement_Hyderabad_2026_11_30T21_30_PM2_5,
+        aq:Measurement_Hyderabad_2026_11_30T21_30_SO2 ;
+    aq:observedAt "2026-11-30T21:30" .
+
+aq:Reading_Jaipur_2026_11_30T21_30 a aq:Reading ;
+    aq:aqiValue 178 ;
+    aq:hasCategory aq:Unhealthy ;
+    aq:hasMeasurement aq:Measurement_Jaipur_2026_11_30T21_30_CO,
+        aq:Measurement_Jaipur_2026_11_30T21_30_NO2,
+        aq:Measurement_Jaipur_2026_11_30T21_30_O3,
+        aq:Measurement_Jaipur_2026_11_30T21_30_PM10,
+        aq:Measurement_Jaipur_2026_11_30T21_30_PM2_5,
+        aq:Measurement_Jaipur_2026_11_30T21_30_SO2 ;
+    aq:observedAt "2026-11-30T21:30" .
+
+aq:Reading_Kolkata_2026_11_30T20_30 a aq:Reading ;
+    aq:aqiValue 110 ;
+    aq:hasCategory aq:UnhealthySensitive ;
+    aq:hasMeasurement aq:Measurement_Kolkata_2026_11_30T20_30_CO,
+        aq:Measurement_Kolkata_2026_11_30T20_30_NO2,
+        aq:Measurement_Kolkata_2026_11_30T20_30_O3,
+        aq:Measurement_Kolkata_2026_11_30T20_30_PM10,
+        aq:Measurement_Kolkata_2026_11_30T20_30_PM2_5,
+        aq:Measurement_Kolkata_2026_11_30T20_30_SO2 ;
+    aq:observedAt "2026-11-30T20:30" .
+
+aq:Reading_Kolkata_2026_11_30T21_30 a aq:Reading ;
+    aq:aqiValue 116 ;
+    aq:hasCategory aq:UnhealthySensitive ;
+    aq:hasMeasurement aq:Measurement_Kolkata_2026_11_30T21_30_CO,
+        aq:Measurement_Kolkata_2026_11_30T21_30_NO2,
+        aq:Measurement_Kolkata_2026_11_30T21_30_O3,
+        aq:Measurement_Kolkata_2026_11_30T21_30_PM10,
+        aq:Measurement_Kolkata_2026_11_30T21_30_PM2_5,
+        aq:Measurement_Kolkata_2026_11_30T21_30_SO2 ;
+    aq:observedAt "2026-11-30T21:30" .
+
+aq:Reading_Lucknow_2026_11_30T21_30 a aq:Reading ;
+    aq:aqiValue 259 ;
+    aq:hasCategory aq:VeryUnhealthy ;
+    aq:hasMeasurement aq:Measurement_Lucknow_2026_11_30T21_30_CO,
+        aq:Measurement_Lucknow_2026_11_30T21_30_NO2,
+        aq:Measurement_Lucknow_2026_11_30T21_30_O3,
+        aq:Measurement_Lucknow_2026_11_30T21_30_PM10,
+        aq:Measurement_Lucknow_2026_11_30T21_30_PM2_5,
+        aq:Measurement_Lucknow_2026_11_30T21_30_SO2 ;
+    aq:observedAt "2026-11-30T21:30" .
+
+aq:Reading_Mumbai_2026_11_30T20_30 a aq:Reading ;
+    aq:aqiValue 231 ;
+    aq:hasCategory aq:VeryUnhealthy ;
+    aq:hasMeasurement aq:Measurement_Mumbai_2026_11_30T20_30_CO,
+        aq:Measurement_Mumbai_2026_11_30T20_30_NO2,
+        aq:Measurement_Mumbai_2026_11_30T20_30_O3,
+        aq:Measurement_Mumbai_2026_11_30T20_30_PM10,
+        aq:Measurement_Mumbai_2026_11_30T20_30_PM2_5,
+        aq:Measurement_Mumbai_2026_11_30T20_30_SO2 ;
+    aq:observedAt "2026-11-30T20:30" .
+
+aq:Reading_Mumbai_2026_11_30T21_30 a aq:Reading ;
+    aq:aqiValue 227 ;
+    aq:hasCategory aq:VeryUnhealthy ;
+    aq:hasMeasurement aq:Measurement_Mumbai_2026_11_30T21_30_CO,
+        aq:Measurement_Mumbai_2026_11_30T21_30_NO2,
+        aq:Measurement_Mumbai_2026_11_30T21_30_O3,
+        aq:Measurement_Mumbai_2026_11_30T21_30_PM10,
+        aq:Measurement_Mumbai_2026_11_30T21_30_PM2_5,
+        aq:Measurement_Mumbai_2026_11_30T21_30_SO2 ;
+    aq:observedAt "2026-11-30T21:30" .
+
+aq:Reading_Pune_2026_11_30T21_30 a aq:Reading ;
+    aq:aqiValue 147 ;
+    aq:hasCategory aq:UnhealthySensitive ;
+    aq:hasMeasurement aq:Measurement_Pune_2026_11_30T21_30_CO,
+        aq:Measurement_Pune_2026_11_30T21_30_NO2,
+        aq:Measurement_Pune_2026_11_30T21_30_O3,
+        aq:Measurement_Pune_2026_11_30T21_30_PM10,
+        aq:Measurement_Pune_2026_11_30T21_30_PM2_5,
+        aq:Measurement_Pune_2026_11_30T21_30_SO2 ;
+    aq:observedAt "2026-11-30T21:30" .
+
+aq:Unhealthy a aq:AQICategory ;
+    rdfs:label "Unhealthy" ;
+    aq:guidance "Everyone should reduce prolonged outdoor exertion. Sensitive groups should stay indoors." ;
+    aq:maxAqi 200 ;
+    aq:minAqi 151 ;
+    aq:severity 4 .
+
+aq:Advisory a owl:Class ;
+    rdfs:label "Advisory" ;
+    rdfs:comment "Public guidance written in response to an alert." .
+
+aq:Moderate a aq:AQICategory ;
+    rdfs:label "Moderate" ;
+    aq:guidance "Unusually sensitive people should reduce prolonged outdoor exertion." ;
+    aq:maxAqi 100 ;
+    aq:minAqi 51 ;
+    aq:severity 2 .
+
+aq:Alert a owl:Class ;
+    rdfs:label "Alert" ;
+    rdfs:comment "Raised when a city's air quality changes category." .
+
+aq:UnhealthySensitive a aq:AQICategory ;
+    rdfs:label "Unhealthy for sensitive groups" ;
+    aq:guidance "Children, older adults and people with heart or lung disease should limit outdoor exertion." ;
+    aq:maxAqi 150 ;
+    aq:minAqi 101 ;
+    aq:severity 3 .
+
+aq:VeryUnhealthy a aq:AQICategory ;
+    rdfs:label "Very unhealthy" ;
+    aq:guidance "Avoid outdoor exertion. Sensitive groups should remain indoors." ;
+    aq:maxAqi 300 ;
+    aq:minAqi 201 ;
+    aq:severity 5 .
+
+aq:Pollutant a owl:Class ;
+    rdfs:label "Pollutant" .
+
+aq:AQICategory a owl:Class ;
+    rdfs:label "AQI Category" ;
+    rdfs:comment "A health band such as Good or Unhealthy." .
+
+aq:CO a aq:Pollutant ;
+    rdfs:label "Carbon monoxide" ;
+    aq:unit "ug/m3" .
+
+aq:NO2 a aq:Pollutant ;
+    rdfs:label "Nitrogen dioxide" ;
+    aq:unit "ug/m3" .
+
+aq:O3 a aq:Pollutant ;
+    rdfs:label "Ozone" ;
+    aq:unit "ug/m3" .
+
+aq:PM10 a aq:Pollutant ;
+    rdfs:label "PM10" ;
+    aq:unit "ug/m3" .
+
+aq:PM2_5 a aq:Pollutant ;
+    rdfs:label "PM2.5" ;
+    aq:unit "ug/m3" .
+
+aq:SO2 a aq:Pollutant ;
+    rdfs:label "Sulphur dioxide" ;
+    aq:unit "ug/m3" .
+
+aq:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:comment "A monitored place." .
+
+aq:Reading a owl:Class ;
+    rdfs:label "Reading" ;
+    rdfs:comment "A snapshot of a city's air quality at one moment." .
+
+aq:Measurement a owl:Class ;
+    rdfs:label "Measurement" ;
+    rdfs:comment "The concentration of one pollutant inside a reading." .
+

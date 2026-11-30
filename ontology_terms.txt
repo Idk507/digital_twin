@@ -1,0 +1,13 @@
+Built-in word	Meaning
+a	"is a" (short for rdf:type). aq:PM2_5 a aq:Pollutant = PM2_5 is a Pollutant
+owl:Ontology	the header line that says "this file is an ontology", like a title page
+owl:Class	declares a kind of thing
+owl:ObjectProperty	declares a link from a thing to another thing
+owl:DatatypeProperty	declares a link from a thing to a plain value
+rdfs:label	the display name
+rdfs:comment	a plain-English description
+rdfs:domain	rule: what type may be on the left of the link
+rdfs:range	rule: what type may be on the right of the link
+xsd:string	the value is text
+xsd:integer	the value is a whole number
+xsd:decimal	the value is a number with decimals

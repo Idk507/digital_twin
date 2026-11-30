@@ -1,0 +1,79 @@
+@prefix aq:   <http://example.org/aqi#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/aqi> a owl:Ontology ;
+    rdfs:label "Air Quality Digital Twin Ontology" .
+
+# ---------- Classes ----------
+aq:City        a owl:Class ; rdfs:label "City" ;
+    rdfs:comment "A monitored place." .
+aq:Reading     a owl:Class ; rdfs:label "Reading" ;
+    rdfs:comment "A snapshot of a city's air quality at one moment." .
+aq:Measurement a owl:Class ; rdfs:label "Measurement" ;
+    rdfs:comment "The concentration of one pollutant inside a reading." .
+aq:Pollutant   a owl:Class ; rdfs:label "Pollutant" .
+aq:AQICategory a owl:Class ; rdfs:label "AQI Category" ;
+    rdfs:comment "A health band such as Good or Unhealthy." .
+aq:Alert       a owl:Class ; rdfs:label "Alert" ;
+    rdfs:comment "Raised when a city's air quality changes category." .
+aq:Advisory    a owl:Class ; rdfs:label "Advisory" ;
+    rdfs:comment "Public guidance written in response to an alert." .
+
+# ---------- Relationships (object properties) ----------
+aq:hasReading        a owl:ObjectProperty ; rdfs:domain aq:City ;        rdfs:range aq:Reading .
+aq:hasMeasurement    a owl:ObjectProperty ; rdfs:domain aq:Reading ;     rdfs:range aq:Measurement .
+aq:ofPollutant       a owl:ObjectProperty ; rdfs:domain aq:Measurement ; rdfs:range aq:Pollutant .
+aq:hasCategory       a owl:ObjectProperty ; rdfs:domain aq:Reading ;     rdfs:range aq:AQICategory .
+aq:dominantPollutant a owl:ObjectProperty ; rdfs:domain aq:Reading ;     rdfs:range aq:Pollutant .
+aq:concernsCity      a owl:ObjectProperty ; rdfs:domain aq:Alert ;       rdfs:range aq:City .
+aq:basedOnReading    a owl:ObjectProperty ; rdfs:domain aq:Alert ;       rdfs:range aq:Reading .
+aq:addressesAlert    a owl:ObjectProperty ; rdfs:domain aq:Advisory ;    rdfs:range aq:Alert .
+
+# ---------- Attributes (data properties) ----------
+aq:cityName      a owl:DatatypeProperty ; rdfs:domain aq:City ;        rdfs:range xsd:string .
+aq:state         a owl:DatatypeProperty ; rdfs:domain aq:City ;        rdfs:range xsd:string .
+aq:country       a owl:DatatypeProperty ; rdfs:domain aq:City ;        rdfs:range xsd:string .
+aq:latitude      a owl:DatatypeProperty ; rdfs:domain aq:City ;        rdfs:range xsd:decimal .
+aq:longitude     a owl:DatatypeProperty ; rdfs:domain aq:City ;        rdfs:range xsd:decimal .
+aq:observedAt    a owl:DatatypeProperty ; rdfs:domain aq:Reading ;     rdfs:range xsd:string .
+aq:aqiValue      a owl:DatatypeProperty ; rdfs:domain aq:Reading ;     rdfs:range xsd:integer .
+aq:concentration a owl:DatatypeProperty ; rdfs:domain aq:Measurement ; rdfs:range xsd:decimal .
+aq:unit          a owl:DatatypeProperty ; rdfs:domain aq:Pollutant ;   rdfs:range xsd:string .
+aq:minAqi        a owl:DatatypeProperty ; rdfs:domain aq:AQICategory ; rdfs:range xsd:integer .
+aq:maxAqi        a owl:DatatypeProperty ; rdfs:domain aq:AQICategory ; rdfs:range xsd:integer .
+aq:severity      a owl:DatatypeProperty ; rdfs:domain aq:AQICategory ; rdfs:range xsd:integer .
+aq:guidance      a owl:DatatypeProperty ; rdfs:domain aq:AQICategory ; rdfs:range xsd:string .
+aq:alertType     a owl:DatatypeProperty ; rdfs:domain aq:Alert ;       rdfs:range xsd:string .
+aq:message       a owl:DatatypeProperty ; rdfs:domain aq:Alert ;       rdfs:range xsd:string .
+aq:advisoryText  a owl:DatatypeProperty ; rdfs:domain aq:Advisory ;    rdfs:range xsd:string .
+
+# ---------- Fixed knowledge: pollutants ----------
+aq:PM2_5 a aq:Pollutant ; rdfs:label "PM2.5" ; aq:unit "ug/m3" .
+aq:PM10  a aq:Pollutant ; rdfs:label "PM10"  ; aq:unit "ug/m3" .
+aq:O3    a aq:Pollutant ; rdfs:label "Ozone" ; aq:unit "ug/m3" .
+aq:NO2   a aq:Pollutant ; rdfs:label "Nitrogen dioxide" ; aq:unit "ug/m3" .
+aq:SO2   a aq:Pollutant ; rdfs:label "Sulphur dioxide"  ; aq:unit "ug/m3" .
+aq:CO    a aq:Pollutant ; rdfs:label "Carbon monoxide"  ; aq:unit "ug/m3" .
+
+# ---------- Fixed knowledge: AQI health bands (US AQI) ----------
+aq:Good a aq:AQICategory ; rdfs:label "Good" ;
+    aq:minAqi 0 ; aq:maxAqi 50 ; aq:severity 1 ;
+    aq:guidance "Air quality is satisfactory. No precautions needed." .
+aq:Moderate a aq:AQICategory ; rdfs:label "Moderate" ;
+    aq:minAqi 51 ; aq:maxAqi 100 ; aq:severity 2 ;
+    aq:guidance "Unusually sensitive people should reduce prolonged outdoor exertion." .
+aq:UnhealthySensitive a aq:AQICategory ; rdfs:label "Unhealthy for sensitive groups" ;
+    aq:minAqi 101 ; aq:maxAqi 150 ; aq:severity 3 ;
+    aq:guidance "Children, older adults and people with heart or lung disease should limit outdoor exertion." .
+aq:Unhealthy a aq:AQICategory ; rdfs:label "Unhealthy" ;
+    aq:minAqi 151 ; aq:maxAqi 200 ; aq:severity 4 ;
+    aq:guidance "Everyone should reduce prolonged outdoor exertion. Sensitive groups should stay indoors." .
+aq:VeryUnhealthy a aq:AQICategory ; rdfs:label "Very unhealthy" ;
+    aq:minAqi 201 ; aq:maxAqi 300 ; aq:severity 5 ;
+    aq:guidance "Avoid outdoor exertion. Sensitive groups should remain indoors." .
+aq:Hazardous a aq:AQICategory ; rdfs:label "Hazardous" ;
+    aq:minAqi 301 ; aq:maxAqi 500 ; aq:severity 6 ;
+    aq:guidance "Health emergency conditions. Everyone should avoid outdoor activity." .

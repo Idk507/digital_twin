@@ -1,0 +1,80 @@
+[
+  {
+    "city": "Delhi",
+    "latitude": 28.61,
+    "longitude": 77.21,
+    "time": "2026-11-25T21:30",
+    "us_aqi": 185,
+    "pm2_5": 137.4,
+    "pm10": 138.8,
+    "ozone": 9.0,
+    "nitrogen_dioxide": 93.6,
+    "sulphur_dioxide": 55.5,
+    "carbon_monoxide": 2464.0
+  },
+  {
+    "city": "Mumbai",
+    "latitude": 19.08,
+    "longitude": 72.88,
+    "time": "2026-11-25T21:30",
+    "us_aqi": 210,
+    "pm2_5": 43.2,
+    "pm10": 46.6,
+    "ozone": 115.0,
+    "nitrogen_dioxide": 20.9,
+    "sulphur_dioxide": 16.3,
+    "carbon_monoxide": 635.0
+  },
+  {
+    "city": "Bengaluru",
+    "latitude": 12.97,
+    "longitude": 77.59,
+    "time": "2026-11-25T21:30",
+    "us_aqi": 32,
+    "pm2_5": 11.9,
+    "pm10": 12.1,
+    "ozone": 43.0,
+    "nitrogen_dioxide": 23.2,
+    "sulphur_dioxide": 8.4,
+    "carbon_monoxide": 581.0
+  },
+  {
+    "city": "Kolkata",
+    "latitude": 22.57,
+    "longitude": 88.36,
+    "time": "2026-11-25T21:30",
+    "us_aqi": 198,
+    "pm2_5": 216.1,
+    "pm10": 219.8,
+    "ozone": 34.0,
+    "nitrogen_dioxide": 68.5,
+    "sulphur_dioxide": 59.3,
+    "carbon_monoxide": 1347.0
+  },
+  {
+    "city": "Chennai",
+    "latitude": 13.08,
+    "longitude": 80.27,
+    "time": "2026-11-25T21:30",
+    "us_aqi": 34,
+    "pm2_5": 10.3,
+    "pm10": 13.7,
+    "ozone": 48.0,
+    "nitrogen_dioxide": 12.4,
+    "sulphur_dioxide": 4.9,
+    "carbon_monoxide": 392.0
+  },
+  {
+    "city": "Hyderabad",
+    "latitude": 17.38,
+    "longitude": 78.49,
+    "time": "2026-11-25T21:30",
+    "us_aqi": 50,
+    "pm2_5": 11.6,
+    "pm10": 11.8,
+    "ozone": 62.0,
+    "nitrogen_dioxide": 11.3,
+    "sulphur_dioxide": 7.2,
+    "carbon_monoxide": 453.0
+  }
+]
