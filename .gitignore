@@ -1,3 +1,6 @@
-venv
+# secrets and local state
 .env
-__pycache__
+venv/
+data/
+__pycache__/
+*.pyc

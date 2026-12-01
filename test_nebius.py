@@ -2,7 +2,7 @@ import json
 from openai import OpenAI
 import config
 
-client = OpenAI(base_url=config.NEBIUS_BASE_URL, api_key=config.NEBIUS_API_KEY)
+client = OpenAI(base_url='https://api.tokenfactory.eu-south1.nebius.com/v1/', api_key=config.NEBIUS_API_KEY)
 print("Using model:", config.NEBIUS_MODEL)
 
 # Test 1: connection and model list

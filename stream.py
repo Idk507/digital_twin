@@ -4,7 +4,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from rdflib import RDFS
+from rdflib import RDF, RDFS
 
 import graph_store as gs
 from fetch_aqi import fetch_all_cities
@@ -59,24 +59,29 @@ def emit(event_type, message, reading):
         "reading": reading,
     }
     print(f"[{event['ts']}] {event_type:<16} {message}")
+    EVENTS_FILE.parent.mkdir(exist_ok=True)
     with open(EVENTS_FILE, "a", encoding="utf-8") as f:
         f.write(json.dumps(event) + "\n")
 
 
 def process(g, last, readings):
-    """Handle one polling round: detect events, update the graph, save if it grew."""
+    """Handle one polling round: detect events, update the graph, save if it grew.
+    Returns the list of events so other code (the orchestrator) can react to them."""
     triples_before = len(g)
-    event_count = 0
+    events_out = []
     for reading in readings:
         city = reading["city"]
-        for event_type, message in detect_events(g, last.get(city), reading):
-            emit(event_type, message, reading)
-            event_count += 1
+        events = detect_events(g, last.get(city), reading)
         gs.add_reading(g, reading, reading.get("state", ""), reading.get("country", ""))
+        for event_type, message in events:
+            emit(event_type, message, reading)
+            if event_type == "CATEGORY_CHANGE":
+                gs.add_alert(g, reading, event_type, message)
+            events_out.append({"type": event_type, "message": message, "reading": reading})
         last[city] = reading
     if len(g) != triples_before:
         gs.save_graph(g)
-    return event_count
+    return events_out
 
 
 def main():
@@ -90,10 +95,11 @@ def main():
 
     while True:
         readings = fetch_all_cities()
-        event_count = process(g, last, readings)
+        events = process(g, last, readings)
         now = datetime.now().strftime("%H:%M:%S")
-        print(f"[{now}] checked {len(readings)} cities, {event_count} events, "
-              f"graph has {len(g)} triples")
+        alerts = len(list(g.subjects(RDF.type, gs.AQ.Alert)))
+        print(f"[{now}] checked {len(readings)} cities, {len(events)} events, "
+              f"graph: {len(g)} triples, {alerts} alerts")
         time.sleep(POLL_SECONDS)
 
 

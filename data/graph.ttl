@@ -570,6 +570,7 @@ aq:Reading_Bengaluru_2026_11_30T20_30 a aq:Reading ;
 
 aq:Reading_Bengaluru_2026_11_30T21_30 a aq:Reading ;
     aq:aqiValue 94 ;
+    aq:dominantPollutant aq:PM2_5 ;
     aq:hasCategory aq:Moderate ;
     aq:hasMeasurement aq:Measurement_Bengaluru_2026_11_30T21_30_CO,
         aq:Measurement_Bengaluru_2026_11_30T21_30_NO2,
@@ -592,6 +593,7 @@ aq:Reading_Chennai_2026_11_30T20_30 a aq:Reading ;
 
 aq:Reading_Chennai_2026_11_30T21_30 a aq:Reading ;
     aq:aqiValue 86 ;
+    aq:dominantPollutant aq:PM2_5 ;
     aq:hasCategory aq:Moderate ;
     aq:hasMeasurement aq:Measurement_Chennai_2026_11_30T21_30_CO,
         aq:Measurement_Chennai_2026_11_30T21_30_NO2,
@@ -614,6 +616,7 @@ aq:Reading_Delhi_2026_11_30T20_30 a aq:Reading ;
 
 aq:Reading_Delhi_2026_11_30T21_30 a aq:Reading ;
     aq:aqiValue 227 ;
+    aq:dominantPollutant aq:PM2_5 ;
     aq:hasCategory aq:VeryUnhealthy ;
     aq:hasMeasurement aq:Measurement_Delhi_2026_11_30T21_30_CO,
         aq:Measurement_Delhi_2026_11_30T21_30_NO2,
@@ -636,6 +639,7 @@ aq:Reading_Hyderabad_2026_11_30T20_30 a aq:Reading ;
 
 aq:Reading_Hyderabad_2026_11_30T21_30 a aq:Reading ;
     aq:aqiValue 114 ;
+    aq:dominantPollutant aq:PM2_5 ;
     aq:hasCategory aq:UnhealthySensitive ;
     aq:hasMeasurement aq:Measurement_Hyderabad_2026_11_30T21_30_CO,
         aq:Measurement_Hyderabad_2026_11_30T21_30_NO2,
@@ -647,6 +651,7 @@ aq:Reading_Hyderabad_2026_11_30T21_30 a aq:Reading ;
 
 aq:Reading_Jaipur_2026_11_30T21_30 a aq:Reading ;
     aq:aqiValue 178 ;
+    aq:dominantPollutant aq:PM2_5 ;
     aq:hasCategory aq:Unhealthy ;
     aq:hasMeasurement aq:Measurement_Jaipur_2026_11_30T21_30_CO,
         aq:Measurement_Jaipur_2026_11_30T21_30_NO2,
@@ -669,6 +674,7 @@ aq:Reading_Kolkata_2026_11_30T20_30 a aq:Reading ;
 
 aq:Reading_Kolkata_2026_11_30T21_30 a aq:Reading ;
     aq:aqiValue 116 ;
+    aq:dominantPollutant aq:PM2_5 ;
     aq:hasCategory aq:UnhealthySensitive ;
     aq:hasMeasurement aq:Measurement_Kolkata_2026_11_30T21_30_CO,
         aq:Measurement_Kolkata_2026_11_30T21_30_NO2,
@@ -680,6 +686,7 @@ aq:Reading_Kolkata_2026_11_30T21_30 a aq:Reading ;
 
 aq:Reading_Lucknow_2026_11_30T21_30 a aq:Reading ;
     aq:aqiValue 259 ;
+    aq:dominantPollutant aq:PM2_5 ;
     aq:hasCategory aq:VeryUnhealthy ;
     aq:hasMeasurement aq:Measurement_Lucknow_2026_11_30T21_30_CO,
         aq:Measurement_Lucknow_2026_11_30T21_30_NO2,
@@ -702,6 +709,7 @@ aq:Reading_Mumbai_2026_11_30T20_30 a aq:Reading ;
 
 aq:Reading_Mumbai_2026_11_30T21_30 a aq:Reading ;
     aq:aqiValue 227 ;
+    aq:dominantPollutant aq:O3 ;
     aq:hasCategory aq:VeryUnhealthy ;
     aq:hasMeasurement aq:Measurement_Mumbai_2026_11_30T21_30_CO,
         aq:Measurement_Mumbai_2026_11_30T21_30_NO2,
@@ -713,6 +721,7 @@ aq:Reading_Mumbai_2026_11_30T21_30 a aq:Reading ;
 
 aq:Reading_Pune_2026_11_30T21_30 a aq:Reading ;
     aq:aqiValue 147 ;
+    aq:dominantPollutant aq:PM2_5 ;
     aq:hasCategory aq:UnhealthySensitive ;
     aq:hasMeasurement aq:Measurement_Pune_2026_11_30T21_30_CO,
         aq:Measurement_Pune_2026_11_30T21_30_NO2,
@@ -773,16 +782,8 @@ aq:NO2 a aq:Pollutant ;
     rdfs:label "Nitrogen dioxide" ;
     aq:unit "ug/m3" .
 
-aq:O3 a aq:Pollutant ;
-    rdfs:label "Ozone" ;
-    aq:unit "ug/m3" .
-
 aq:PM10 a aq:Pollutant ;
     rdfs:label "PM10" ;
-    aq:unit "ug/m3" .
-
-aq:PM2_5 a aq:Pollutant ;
-    rdfs:label "PM2.5" ;
     aq:unit "ug/m3" .
 
 aq:SO2 a aq:Pollutant ;
@@ -793,9 +794,17 @@ aq:City a owl:Class ;
     rdfs:label "City" ;
     rdfs:comment "A monitored place." .
 
+aq:O3 a aq:Pollutant ;
+    rdfs:label "Ozone" ;
+    aq:unit "ug/m3" .
+
 aq:Reading a owl:Class ;
     rdfs:label "Reading" ;
     rdfs:comment "A snapshot of a city's air quality at one moment." .
+
+aq:PM2_5 a aq:Pollutant ;
+    rdfs:label "PM2.5" ;
+    aq:unit "ug/m3" .
 
 aq:Measurement a owl:Class ;
     rdfs:label "Measurement" ;
