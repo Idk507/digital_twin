@@ -60,16 +60,6 @@ python cities.py add Pune     # add a city while it runs
 python evaluate.py 15         # measure accuracy against ground truth
 ```
 
-## Results
-
-Run `python evaluate.py` and paste your own numbers here. Questions are generated from the live
-graph, so ground truth is known.
-
-| System | Accuracy | Wrong-number rate | Avg time (s) | Avg tokens | Avg tool calls |
-|---|---|---|---|---|---|
-| LLM only (no grounding) | | | | | |
-| LLM + flat data snapshot | | | | | |
-| LLM + ontology tools (this project) | | | | | |
 
 ## Limitations
 
